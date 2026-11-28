@@ -146,9 +146,12 @@ footer{padding:55px var(--gutter) 25px;background:#111}
 .footer-brand{display:block;width:min(30vw,470px);min-width:220px;height:auto}
 .footer-brand img{display:block;width:100%;height:auto;max-height:82px;object-fit:contain;object-position:left center}
 .footer-tagline{margin:15px 0 0;color:var(--muted);font-size:clamp(16px,2vw,24px)}
-.footer-social{display:flex;gap:28px;flex-wrap:wrap;padding-top:12px}
-.footer-social a{font-size:12px;color:#c7c3be;transition:color .25s}
+.footer-social{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding-top:12px}
+.footer-social a{display:inline-flex;align-items:center;gap:10px;font-size:12px;color:#c7c3be;transition:color .25s}
+.footer-social a img{display:block;width:22px;height:22px;flex:0 0 22px;object-fit:contain}
+.footer-social-arrow{font-size:15px;line-height:1;margin-left:-4px;transition:transform .25s ease}
 .footer-social a:hover{color:var(--magenta)}
+.footer-social a:hover .footer-social-arrow{transform:translate(2px,-2px)}
 .footer-bottom{border-top:1px solid #393939;padding-top:18px;display:flex;justify-content:space-between;gap:20px;color:#777;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
 .reveal.is-visible{opacity:1;transform:translateY(0)}
@@ -520,24 +523,116 @@ body.contact-open{overflow:hidden}
 .method:after{width:min(38vw,520px);aspect-ratio:1;left:-9vw;top:12%;transform:rotate(18deg);opacity:.035}
 .closing:after{width:min(45vw,600px);aspect-ratio:1;right:-8vw;top:4%;opacity:.10;mix-blend-mode:soft-light}
 .clients-section:after{width:min(30vw,390px);aspect-ratio:1;left:-8vw;top:-20%;opacity:.035}
-/* El isotipo se integra a microdetalles y bullets, no como decoración excesiva */
-.eyebrow:before,.pillar small:before,.method-number:before,.art-index:before,.work-progress #workCount:before{
-  content:"";display:inline-block;width:9px;height:9px;margin:0 9px 0 0;
-  vertical-align:middle;background:url("images/isologo-nevermind.svg") center/contain no-repeat;
-  opacity:.9;filter:drop-shadow(0 0 5px rgba(0,253,254,.38));
-}
-.eyebrow:before{width:10px;height:10px}
-.pillar small:before,.method-number:before,.art-index:before{width:8px;height:8px}
-/* Cenefa: marca en el centro con el isotipo como pequeño separador */
-.client-wordmark+.client-wordmark:before{
-  content:"";width:12px;height:12px;border:0;background:url("images/isologo-nevermind.svg") center/contain no-repeat;
-  opacity:.45;left:-6px;top:50%;transform:translateY(-50%);
-}
 @media(max-width:700px){
  .hero-isotype{width:clamp(145px,43vw,260px);right:-7vw;top:44%;opacity:.13}
  .section-intro:after,.method:after,.closing:after,.clients-section:after{opacity:.025}
 }
 @media(prefers-reduced-motion:reduce){.hero-isotype{animation:none}}
+
+
+
+/* V16 — logotipos PNG en la cenefa de aliados */
+.client-logo-item{
+  position:relative;
+  flex:0 0 clamp(190px,21vw,290px);
+  width:clamp(190px,21vw,290px);
+  height:clamp(66px,7.5vw,96px);
+  padding:0 clamp(22px,3vw,42px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .3s ease,opacity .3s ease;
+}
+.client-logo-item img{
+  display:block;
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  opacity:1;
+  filter:none;
+}
+.client-logo-item:hover{transform:translateY(-3px);opacity:.9}
+@media(max-width:600px){
+  .client-logo-item{flex-basis:175px;width:175px;height:62px;padding:0 22px}
+}
+
+/* V17 — retiradas las aplicaciones del isotipo como viñeta/separador. Se conserva el logo de marca y las texturas de fondo. */
+/* V13 — WhatsApp persistente + ajustes de contenido */
+.intro-lower{grid-template-columns:1fr}
+.method-heading h2.method-steps-title{display:flex;flex-direction:column;gap:.035em}
+.method-step{display:flex;align-items:center;gap:.12em;white-space:nowrap}
+.method-step-number{color:var(--accent);font-size:.42em;letter-spacing:-.035em;align-self:center}
+.method-note{max-width:1020px}
+.method-note span{color:var(--acid)}
+.whatsapp-link svg,.whatsapp-float svg{width:1.35em;height:1.35em;display:block;flex:0 0 auto}
+.hero-cta.whatsapp-link{gap:13px;border-color:#25D366;background:#25D366;color:#092b16;font-weight:800;box-shadow:0 0 22px rgba(37,211,102,.17)}
+.hero-cta.whatsapp-link:hover{background:#35e477;border-color:#35e477;color:#062312;box-shadow:0 0 28px rgba(37,211,102,.35)}
+.closing-link.whatsapp-link{align-items:center;gap:13px;background:#25D366;border-color:#25D366;color:#092b16;font-weight:800}
+.closing-link.whatsapp-link:hover{background:#35e477;border-color:#35e477;color:#062312}
+.whatsapp-float{position:fixed;z-index:250;top:calc(100svh - 86px);right:clamp(16px,3vw,32px);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 22px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:#25D366;color:#082613;font-size:13px;font-weight:800;letter-spacing:.015em;box-shadow:0 10px 35px rgba(0,0,0,.38),0 0 24px rgba(37,211,102,.24);transition:top .55s cubic-bezier(.22,1,.36,1),transform .25s ease,background .25s ease,box-shadow .25s ease;white-space:nowrap}
+.whatsapp-float.is-scrolled{top:calc(var(--header-h) + 12px)}
+.whatsapp-float:hover{transform:translateY(-4px);background:#35e477;box-shadow:0 14px 42px rgba(0,0,0,.42),0 0 30px rgba(37,211,102,.4)}
+.whatsapp-float:focus-visible,.whatsapp-link:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.whatsapp-float svg{width:25px;height:25px}
+@media(max-width:600px){
+  .whatsapp-float{right:14px;top:calc(100svh - 68px);min-height:54px;padding:0 17px;gap:8px;font-size:12px}
+  .whatsapp-float.is-scrolled{top:calc(var(--header-h) + 10px)}
+  .whatsapp-float svg{width:23px;height:23px}
+  .method-heading h2.method-steps-title{font-size:clamp(48px,12.5vw,82px)}
+  .method-step{gap:.1em}
+}
+
+
+/* V15 — fotografías reales en Nuestro Trabajo */
+.work-art.work-photo{
+  padding:clamp(18px,3vw,38px);
+  color:#fff;
+  background:#171717;
+  isolation:isolate;
+}
+.work-art.work-photo:before{
+  z-index:0;
+  inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.08) 15%,rgba(0,0,0,.10) 42%,rgba(0,0,0,.72) 100%);
+  pointer-events:none;
+}
+.work-art.work-photo:after{content:none}
+.work-photo img{
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  transition:transform .85s cubic-bezier(.22,1,.36,1),filter .45s ease;
+  filter:saturate(.94) contrast(1.02);
+}
+.work-card:hover .work-photo img{transform:scale(1.045);filter:saturate(1.04) contrast(1.04)}
+.work-photo .art-index,.work-photo .art-title,.work-photo .art-arrow{z-index:1;color:#fff}
+.work-photo .art-index{text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.work-photo .art-title{text-shadow:0 2px 18px rgba(0,0,0,.48)}
+.work-photo .art-arrow{border-color:rgba(255,255,255,.8)}
+.work-photo .art-arrow:hover{color:#111}
+
+/* V20 — iconos del footer ampliados según proporción solicitada */
+.footer-social{gap:clamp(22px,3vw,42px)}
+.footer-social a{width:76px;height:46px;justify-content:center;padding:4px;border-radius:0;transition:transform .25s ease,opacity .25s ease,filter .25s ease}
+.footer-social a img{display:block;width:68px;height:38px;flex:0 0 38px;object-fit:contain}
+.footer-social a:hover{color:inherit;opacity:.82;transform:translateY(-3px);filter:drop-shadow(0 0 8px rgba(0,253,254,.22))}
+.footer-social-arrow{display:none}
+.intro-title .highlight{display:inline;color:var(--accent);padding:0;background:none;box-decoration-break:initial;-webkit-box-decoration-break:initial}
+.method-note{max-width:1100px;font-size:clamp(22px,3vw,38px);line-height:1.18}
+.method-note .method-note-emphasis{display:block;margin-top:.18em;color:var(--acid);font-family:"Outfit","Manrope",sans-serif;font-size:clamp(38px,6.2vw,82px);font-weight:800;line-height:.98;letter-spacing:-.055em}
+@media(max-width:600px){
+  .footer-social{gap:22px}
+  .footer-social a{width:76px;height:46px}
+  .footer-social a img{width:68px;height:38px;flex:0 0 38px}
+  .method-note .method-note-emphasis{font-size:clamp(34px,9vw,56px);line-height:1}
+}
 
 </style>
 </head>
@@ -579,7 +674,7 @@ body.contact-open{overflow:hidden}
         <p class="hero-copy reveal delay-2">Estrategia, creatividad y ejecución para marcas que quieren avanzar.</p>
         <p class="scroll-note reveal delay-3">Desliza para descubrir</p>
       </div>
-      <a class="hero-cta reveal delay-2" href="#hablemos">Hablemos <span>↘</span></a>
+
     </div>
   </section>
 
@@ -588,11 +683,10 @@ body.contact-open{overflow:hidden}
     <p class="eyebrow reveal">Qué hacemos</p>
     <h2 class="intro-title reveal">¿Tu marketing<br>tiene <span class="highlight">dirección?</span></h2>
     <div class="intro-lower">
-      <p class="intro-copy reveal delay-1">Tienes ideas, proveedores, canales y acciones. Nosotros hacemos que todo tenga un propósito.</p>
       <div class="pillars">
-        <article class="pillar reveal"><small>01 / Estrategia</small><strong>Saber<br>qué hacer.</strong></article>
+        <article class="pillar reveal"><small>01 / Estrategia</small><strong>Saber<br>que hacer.</strong></article>
         <article class="pillar reveal delay-1"><small>02 / Ejecución</small><strong>Hacer<br>que pase.</strong></article>
-        <article class="pillar reveal delay-2"><small>03 / Resultados</small><strong>Saber qué<br>funcionó.</strong></article>
+        <article class="pillar reveal delay-2"><small>03 / Resultados</small><strong>Saber que<br>funcionó.</strong></article>
       </div>
     </div>
   </section>
@@ -610,20 +704,16 @@ body.contact-open{overflow:hidden}
     <div class="clients-ribbon" aria-label="Marcas y aliados">
       <div class="clients-ribbon-track">
         <div class="clients-ribbon-group">
-          <span class="client-wordmark wordmark-bold">NOVA</span>
-          <span class="client-wordmark wordmark-round">altavia</span>
-          <span class="client-wordmark wordmark-serif">NORTHSTAR</span>
-          <span class="client-wordmark wordmark-wide">FORMA</span>
-          <span class="client-wordmark wordmark-orbit">orbit<span>®</span></span>
-          <span class="client-wordmark wordmark-minimal">MODO</span>
+          <div class="client-logo-item"><img src="images/logo1-orbit.png" alt="Orbit" loading="lazy" decoding="async"></div>
+          <div class="client-logo-item"><img src="images/logo2-forma.png" alt="Forma" loading="lazy" decoding="async"></div>
+          <div class="client-logo-item"><img src="images/logo3-nort.png" alt="Northstar" loading="lazy" decoding="async"></div>
+          <div class="client-logo-item"><img src="images/logo4-altavia.png" alt="Altavia" loading="lazy" decoding="async"></div>
         </div>
         <div class="clients-ribbon-group" aria-hidden="true">
-          <span class="client-wordmark wordmark-bold">NOVA</span>
-          <span class="client-wordmark wordmark-round">altavia</span>
-          <span class="client-wordmark wordmark-serif">NORTHSTAR</span>
-          <span class="client-wordmark wordmark-wide">FORMA</span>
-          <span class="client-wordmark wordmark-orbit">orbit<span>®</span></span>
-          <span class="client-wordmark wordmark-minimal">MODO</span>
+          <div class="client-logo-item"><img src="images/logo1-orbit.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="client-logo-item"><img src="images/logo2-forma.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="client-logo-item"><img src="images/logo3-nort.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="client-logo-item"><img src="images/logo4-altavia.png" alt="" loading="lazy" decoding="async"></div>
         </div>
       </div>
     </div>
@@ -634,17 +724,20 @@ body.contact-open{overflow:hidden}
   <section class="work-section" id="nuestro-trabajo" aria-label="Galería de proyectos">
     <div class="work-sticky">
       <div class="work-heading">
-        <div><p class="eyebrow">Ideas en movimiento · 01—05</p><h2>Nuestro<br>Trabajo<span style="color:var(--accent)">.</span></h2></div>
+        <div><p class="eyebrow">Ideas en movimiento · 01—09</p><h2>Nuestro<br>Trabajo<span style="color:var(--accent)">.</span></h2></div>
         <div class="work-heading-side"><p class="work-instruction">Un recorrido por ideas, marcas y experiencias. Desliza hacia abajo o usa las flechas para explorar la galería.</p><div class="work-controls" aria-label="Controles de la galería"><button type="button" class="work-nav" id="workPrev" aria-label="Proyecto anterior">←</button><button type="button" class="work-nav" id="workNext" aria-label="Proyecto siguiente">→</button></div></div>
       </div>
       <div class="work-viewport"><div class="work-track" id="workTrack">
-        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Forma"><div class="work-art art-one"><span class="art-index">01 / Lanzamiento de marca</span><h3 class="art-title">UNA MARCA<br>EN ESCENA.</h3><span class="art-arrow">↗</span></div></a><div class="work-meta"><span>Lanzamiento · Concepto y dirección creativa</span><span>2026</span></div></article>
-        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Orbit"><div class="work-art art-two"><span class="art-index">02 / Experiencia de marca</span><h3 class="art-title">VIVE LA<br>EXPERIENCIA.</h3><span class="art-arrow">↗</span></div></a><div class="work-meta"><span>Activación BTL · Diseño de experiencia</span><span>2026</span></div></article>
-        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Bloom"><div class="work-art art-three"><span class="art-index">03 / Gran evento</span><h3 class="art-title">EL MOMENTO<br>ES AHORA.</h3><span class="art-arrow">↗</span></div></a><div class="work-meta"><span>Evento de lanzamiento · Producción y montaje</span><span>2025</span></div></article>
-        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Next"><div class="work-art art-four"><span class="art-index">04 / Montaje escenográfico</span><h3 class="art-title">ESPACIOS<br>QUE IMPACTAN.</h3><span class="art-arrow">↗</span></div></a><div class="work-meta"><span>Escenografía · Ambientación y montaje</span><span>2025</span></div></article>
-        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Kinetik"><div class="work-art art-five"><span class="art-index">05 / Activación BTL</span><h3 class="art-title">CONECTA.<br>ACTIVA. SORPRENDE.</h3><span class="art-arrow">↗</span></div></a><div class="work-meta"><span>Experiencia en vivo · Activación de marca</span><span>2025</span></div></article>
-      </div></div>
-      <div class="work-progress"><span id="workCount">01 / 05</span><div class="progress-line"><div class="progress-fill" id="workProgress"></div></div><a class="work-end-link" href="#hablemos">¿Creamos algo? ↗</a></div>
+        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Experiencia Diageo"><div class="work-art work-photo"><img src="images/diageo.jpg" alt="Experiencia Diageo" loading="lazy" decoding="async"><span class="art-index">01 / Experiencia de marca</span><h3 class="art-title">EXPERIENCIA<br>DIAGEO.</h3><span class="art-arrow" aria-hidden="true">↗</span></div></a><div class="work-meta"><span>Experiencia de marca · Activación</span><span>NEVERMIND</span></div></article>
+        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Congreso Colombiano de Medicina"><div class="work-art work-photo"><img src="images/congreso-colombiano-medicina.jpg" alt="Congreso Colombiano de Medicina" loading="lazy" decoding="async"><span class="art-index">02 / Congreso</span><h3 class="art-title">CONGRESO<br>MEDICINA.</h3><span class="art-arrow" aria-hidden="true">↗</span></div></a><div class="work-meta"><span>Congreso · Producción y experiencia</span><span>NEVERMIND</span></div></article>
+        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Domo de biodiversidad en el campus"><div class="work-art work-photo"><img src="images/Domo-biodiversidad-en-el-campus.png" alt="Domo de biodiversidad en el campus" loading="lazy" decoding="async"><span class="art-index">03 / Experiencia inmersiva</span><h3 class="art-title">DOMO<br>BIODIVERSIDAD.</h3><span class="art-arrow" aria-hidden="true">↗</span></div></a><div class="work-meta"><span>Domo inmersivo · Experiencia educativa</span><span>NEVERMIND</span></div></article>
+        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Feria al parque"><div class="work-art work-photo"><img src="images/Feria-parque.png" alt="Feria al parque" loading="lazy" decoding="async"><span class="art-index">04 / Feria</span><h3 class="art-title">FERIA<br>AL PARQUE.</h3><span class="art-arrow" aria-hidden="true">↗</span></div></a><div class="work-meta"><span>Feria · Activación de marca</span><span>NEVERMIND</span></div></article>
+        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Festival Heineken"><div class="work-art work-photo"><img src="images/Festival-Heineken.png" alt="Festival Heineken" loading="lazy" decoding="async"><span class="art-index">05 / Festival</span><h3 class="art-title">FESTIVAL<br>HEINEKEN.</h3><span class="art-arrow" aria-hidden="true">↗</span></div></a><div class="work-meta"><span>Festival · Experiencia de marca</span><span>NEVERMIND</span></div></article>
+        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Pabellón De Todito en festival"><div class="work-art work-photo"><img src="images/Pabellon-De-Todito-festival.png" alt="Pabellón De Todito en festival" loading="lazy" decoding="async"><span class="art-index">06 / Pabellón de marca</span><h3 class="art-title">PABELLÓN<br>DE TODITO.</h3><span class="art-arrow" aria-hidden="true">↗</span></div></a><div class="work-meta"><span>Pabellón · Diseño y producción</span><span>NEVERMIND</span></div></article>
+        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Stand Aura"><div class="work-art work-photo"><img src="images/stand-aura.jpg" alt="Stand Aura" loading="lazy" decoding="async"><span class="art-index">07 / Stand</span><h3 class="art-title">STAND<br>AURA.</h3><span class="art-arrow" aria-hidden="true">↗</span></div></a><div class="work-meta"><span>Stand · Diseño y montaje</span><span>NEVERMIND</span></div></article>
+        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Stand Margarita Vive la Onda"><div class="work-art work-photo"><img src="images/Stand-Margarita_Vive-la-Onda.png" alt="Stand Margarita Vive la Onda" loading="lazy" decoding="async"><span class="art-index">08 / Activación de marca</span><h3 class="art-title">MARGARITA.<br>VIVE LA ONDA.</h3><span class="art-arrow" aria-hidden="true">↗</span></div></a><div class="work-meta"><span>Stand · Activación de marca</span><span>NEVERMIND</span></div></article>
+        <article class="work-card"><a href="#hablemos" aria-label="Conocer proyecto Congreso Futura"><div class="work-art work-photo"><img src="images/congreso-futura.jpg" alt="Congreso Futura" loading="lazy" decoding="async"><span class="art-index">09 / Congreso</span><h3 class="art-title">CONGRESO<br>FUTURA.</h3><span class="art-arrow" aria-hidden="true">↗</span></div></a><div class="work-meta"><span>Congreso · Diseño y montaje</span><span>NEVERMIND</span></div></article>      </div></div>
+      <div class="work-progress"><span id="workCount">01 / 09</span><div class="progress-line"><div class="progress-fill" id="workProgress"></div></div><a class="work-end-link" href="#hablemos">¿Creamos algo? ↗</a></div>
     </div>
   </section>
   </div>
@@ -654,7 +747,11 @@ body.contact-open{overflow:hidden}
     <div class="method-heading">
       <div>
         <p class="eyebrow reveal">Cómo trabajamos</p>
-        <h2 class="reveal">Pensamos.<br>Hacemos.<br>Medimos.</h2>
+        <h2 class="reveal method-steps-title">
+          <span class="method-step"><span class="method-step-number">1.</span> Pensamos</span>
+          <span class="method-step"><span class="method-step-number">2.</span> Creamos</span>
+          <span class="method-step"><span class="method-step-number">3.</span> Hacemos</span>
+        </h2>
       </div>
       <p class="method-aside reveal delay-1">Conectamos pensamiento estratégico, creatividad y acción para que cada iniciativa tenga un propósito.</p>
     </div>
@@ -675,20 +772,25 @@ body.contact-open{overflow:hidden}
         <div><h3>Ejecución</h3><p>Hacemos que las ideas pasen: digital, BTL, eventos, comunicación y más.</p></div>
       </article>
     </div>
-    <p class="method-note reveal">Desde una estrategia completa hasta <span>una acción puntual.</span></p>
+    <p class="method-note reveal">Pensamos en grande. Hacemos que cada acción cuente.<span class="method-note-emphasis">Y medimos lo que importa.</span></p>
   </section>
 
   <!-- CIERRE / CTA -->
   <section class="closing" id="hablemos">
     <p class="eyebrow reveal" style="color:#5b203d">NEVERMIND · Marketing con dirección</p>
-    <h2 class="reveal">Cuéntanos qué<br>estás buscando.</h2>
+    <h2 class="reveal">Cuéntanos que<br>estás buscando.</h2>
     <div class="closing-bottom">
       <p class="reveal delay-1">Hablemos de lo que tu marca necesita para avanzar.</p>
-      <!-- Reemplazar el correo de ejemplo por el correo oficial del cliente -->
-      <button class="closing-link reveal delay-2" type="button" id="contactOpen">Hablemos <span>↗</span></button>
+
     </div>
   </section>
 </main>
+
+<!-- Acceso permanente a WhatsApp durante todo el recorrido del sitio -->
+<a class="whatsapp-float" data-whatsapp-link href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="Hablemos por WhatsApp con NEVERMIND">
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.04 2.67A13.26 13.26 0 0 0 4.65 22.72L3.1 29l6.44-1.49a13.3 13.3 0 1 0 6.5-24.84Zm0 24.1a10.78 10.78 0 0 1-5.5-1.51l-.39-.23-3.82.88.91-3.72-.25-.39a10.8 10.8 0 1 1 9.05 4.97Zm5.93-8.09c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.68s1.16 3.11 1.32 3.33c.16.21 2.27 3.46 5.5 4.85.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.62-.38Z" fill="currentColor"/></svg>
+  <span>Hablemos por WhatsApp</span>
+</a>
 
 <footer>
   <div class="footer-top">
@@ -697,10 +799,16 @@ body.contact-open{overflow:hidden}
       <p class="footer-tagline">Marketing con dirección.</p>
     </div>
     <nav class="footer-social" aria-label="Redes y contacto">
-      <!-- Sustituir los enlaces # por las URL oficiales -->
-      <a href="#" aria-label="Instagram">Instagram ↗</a>
-      <a href="#" aria-label="LinkedIn">LinkedIn ↗</a>
-      <a href="mailto:olver.x@gmail.com,lpdiseno@gmail.com">Email ↗</a>
+      <!-- Actualizar los enlaces de redes cuando estén disponibles las URL oficiales -->
+      <a href="#" aria-label="Instagram" title="Instagram">
+        <img src="images/rd-instagram.svg" alt="Instagram" loading="lazy">
+      </a>
+      <a href="#" aria-label="LinkedIn" title="LinkedIn">
+        <img src="images/rd-linkedin.svg" alt="LinkedIn" loading="lazy">
+      </a>
+      <a href="mailto:olver.x@gmail.com,lpdiseno@gmail.com" aria-label="Email" title="Email">
+        <img src="images/rd-E-mail.svg" alt="Email" loading="lazy">
+      </a>
     </nav>
   </div>
   <div class="footer-bottom"><span>© <span id="year"></span> NEVERMIND</span><a href="#inicio">Volver arriba ↑</a></div>
@@ -766,10 +874,20 @@ body.contact-open{overflow:hidden}
 <script>
 (() => {
   const header = document.getElementById('siteHeader');
+  const whatsappFloat = document.querySelector('.whatsapp-float');
   const toggle = document.getElementById('menuToggle');
   const menu = document.getElementById('menuOverlay');
   const icon = document.getElementById('menuIcon');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Configura aquí el WhatsApp oficial de NEVERMIND, con indicativo de país y solo dígitos.
+  // Ejemplo Colombia: 573001234567. Se deja vacío hasta confirmar el número del cliente.
+  const WHATSAPP_NUMBER = '';
+  const whatsappMessage = encodeURIComponent('Hola, NEVERMIND. Quiero conversar sobre un proyecto.');
+  document.querySelectorAll('[data-whatsapp-link]').forEach(link => {
+    const validNumber = /^\d{10,15}$/.test(WHATSAPP_NUMBER);
+    link.href = validNumber ? `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}` : 'https://wa.me/';
+  });
 
 
   // Modal de contacto accesible: apertura, cierre, Escape y envío por correo.
@@ -913,6 +1031,7 @@ body.contact-open{overflow:hidden}
     if(!workSpacer || !workTrack) return;
     const scrollY = window.scrollY;
     header.classList.toggle('is-scrolled', scrollY > 35);
+    whatsappFloat?.classList.toggle('is-scrolled', scrollY > 120);
 
     const glow = document.querySelector('.hero-glow');
     if(glow && !reducedMotion && scrollY < window.innerHeight * 1.2){
